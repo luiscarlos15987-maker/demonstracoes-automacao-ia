@@ -4,10 +4,10 @@ Quatro projetos de portfólio que podem ser testados localmente com dados fictí
 
 | Projeto | O que demonstra | Como começar |
 |---|---|---|
-| [Central de Propostas](central-propostas-demo/) | Orçamento, recusa, revisão e aprovação humana com SQLite. Nenhuma proposta real é enviada. | Abra o README e execute a demonstração com três pedidos fictícios. |
-| [Suporte Técnico](ai-tech-support-demo/) | Triagem técnica e relatório HTML/JSON. | Use o modo `--simular --avancado`, sem coletar dados do computador. |
-| [Análise de Vídeo Local](analise-video-local/) | Marcações de tempo e sugestões revisáveis a partir de legendas fornecidas. | Rode `py -3 analise.py --exemplo` na pasta do projeto. |
-| [Escritório IA](escritorio-ia-local/) | Painel com oito mesas, estados e importação de retrato em JSON. Não é execução ao vivo. | Baixe `Escritorio-IA.html` e abra no navegador. |
+| [Central de Propostas](central-propostas-demo/README.md) | Orçamento, recusa, revisão e aprovação humana com SQLite. Nenhuma proposta real é enviada. | Abra o README e execute a demonstração com três pedidos fictícios. |
+| [Suporte Técnico](ai-tech-support-demo/README.md) | Triagem técnica e relatório HTML/JSON. | Use o modo `--simular --avancado`, sem coletar dados do computador. |
+| [Análise de Vídeo Local](analise-video-local/README.md) | Marcações de tempo e sugestões revisáveis a partir de legendas fornecidas. | Rode `py -3 analise.py --exemplo` na pasta do projeto. |
+| [Escritório IA](escritorio-ia-local/README.md) | Painel com oito mesas, estados e importação de retrato em JSON. Não é execução ao vivo. | Baixe [Escritorio-IA.html](escritorio-ia-local/Escritorio-IA.html) e abra no navegador. |
 
 ## Verificação
 
