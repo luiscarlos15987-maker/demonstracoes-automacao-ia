@@ -1,0 +1,5 @@
+[
+  {"job_id":"instalacao-01","resumo":"Instalar duas prateleiras em parede de alvenaria.","destinatario":"cliente-demo-azul","precos":{"centesimos_hora":250,"centavos_por_hora":6000,"materiais_centavos":3200,"despesas_centavos":1800,"reserva_pb":1000}},
+  {"job_id":"instalacao-02","resumo":"Instalar um trilho e três suportes em parede de alvenaria.","destinatario":"cliente-demo-verde","precos":{"centesimos_hora":150,"centavos_por_hora":8000,"materiais_centavos":1800,"despesas_centavos":1200,"reserva_pb":500}},
+  {"job_id":"instalacao-03","resumo":"Instalar uma prateleira reforçada em parede de alvenaria.","destinatario":"cliente-demo-laranja","precos":{"centesimos_hora":75,"centavos_por_hora":7000,"materiais_centavos":2600,"despesas_centavos":900,"reserva_pb":1200}}
+]

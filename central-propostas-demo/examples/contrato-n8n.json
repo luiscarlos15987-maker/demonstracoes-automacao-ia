@@ -1,0 +1,17 @@
+{
+  "formato": "central-propostas-mock-v1",
+  "somente_mock": true,
+  "entrada": "examples/pedidos.json",
+  "sequencia": ["validar", "calcular_preco", "rascunho_local", "revisar", "aprovar_manualmente", "simular_envio"],
+  "transporte": "nenhum",
+  "resposta_exemplo": {
+    "job_id": "instalacao-01",
+    "versao": 1,
+    "etapa": "PENDENTE_APROVACAO",
+    "resumo_sem_dados_pessoais": "Instalar duas prateleiras em parede de alvenaria.",
+    "preco_calculado_centavos": 22000,
+    "pendencias": [],
+    "acao_proposta": "simular_envio",
+    "requer_aprovacao": true
+  }
+}

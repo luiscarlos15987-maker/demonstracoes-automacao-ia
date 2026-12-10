@@ -1,0 +1,8 @@
+{
+  "versao": 1,
+  "data": "2026-12-10",
+  "agentes": [
+    {"id":"nina","nome":"Nina","funcao":"Orquestração n8n","sala":"automacao","status":"fila","fila":["Revisar relatório CSV de exemplo"]},
+    {"id":"lara","nome":"Lara","funcao":"Roteiros e ganchos","sala":"estudio","status":"aguarda_aprovacao","fila":["Revisar roteiro fictício de suspense"]}
+  ]
+}

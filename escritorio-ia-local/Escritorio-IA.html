@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Escritório IA | Oficina do Luis</title>
+<style>
+:root{color-scheme:dark;--bg:#131820;--panel:#202833;--strok:#4a5669;--text:#f7f5ee;--sub:#b9c3cf;--accent:#facd82;--green:#86e0b4;--blue:#95c8ff;--font:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 var(--font)}button,select,input{font:inherit}button,select{color:var(--text);border:1px solid var(--strok);border-radius:8px;background:#283445;padding:.55rem .85rem}button{cursor:pointer}button:hover{background:#394a61}a{color:var(--accent)}:focus-visible{outline:3px solid #ffe2a6;outline-offset:3px}
+header{border-bottom:1px solid #384250;background:#19212c}.wrap{max-width:1240px;margin:auto;padding:1rem clamp(1rem,3vw,2.3rem)}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}header strong{letter-spacing:.06em;font-size:.9rem}.brand{display:flex;align-items:center;gap:.65rem}.mark{background:var(--accent);color:#222330;padding:.15rem .5rem;border-radius:6px;font-weight:900}
+.tag,.state,.count{display:inline-flex;align-items:center;border-radius:999px;padding:.15rem .58rem;font-size:.78rem;font-weight:750;color:#ffdfac;background:#49391f}.source{color:var(--sub);font-size:.83rem}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,3.8rem);font-weight:780;letter-spacing:-.045em;line-height:1.05;margin:.3rem 0 .65rem}h2{font-size:1.25rem;margin-bottom:.3rem}h3{font-size:1rem}.intro{margin:1rem 0 1.4rem}.kicker{text-transform:uppercase;color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.16em}.muted{color:var(--sub)}
+.notice{background:#2f2a23;border-left:3px solid var(--accent);padding:.62rem .8rem;border-radius:6px;font-size:.9rem;margin-top:1rem;color:#ffe5ba}
+.toolbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:0 0 .7rem}.toolbar label{font-size:.88rem}.toolbar input{position:absolute;inline-size:1px;block-size:1px;opacity:.01;pointer-events:none}.toolbar .import{cursor:pointer;background:#283445;color:var(--text);border:1px solid var(--strok);border-radius:8px;padding:.55rem .85rem}.toolbar .import:focus-within{outline:3px solid #ffe2a6;outline-offset:3px}
+.status-line{min-height:1.5em;margin-bottom:.75rem;color:#ffe5ba;font-size:.85rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:1rem;align-items:start}
+.office,.side{padding:1rem;border:1px solid #3a4859;border-radius:15px;background:var(--panel)}
+.office{border-top:3px solid var(--accent);background-color:#26303b;background-image:linear-gradient(90deg,#ffffff06 1px,transparent 1px),linear-gradient(#ffffff06 1px,transparent 1px);background-size:20px 20px}
+.roomtitle{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.85rem;align-items:start}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.room{min-width:0;border:1px solid #657084;border-top:4px solid #a5b0c1;border-radius:10px;background:#1c2530ee;padding:.62rem}
+.room[data-room="automacao"]{border-top-color:#8ce1b3}.room[data-room="estudio"]{border-top-color:#bcb0ff}.room[data-room="qualidade"]{border-top-color:#95c8ff}.room[data-room="pesquisa"]{border-top-color:#ffc995}
+.desk{width:100%;text-align:left;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:.6rem;padding:.55rem .65rem;margin-top:.48rem;background:#293443;min-height:68px}
+.desk[aria-pressed="true"]{border-color:var(--accent);background:#444037}
+.desk .name{display:block;font-weight:760;line-height:1.2;overflow-wrap:anywhere}.desk .job{display:block;color:#d8dee7;font-size:.72rem;line-height:1.25;margin:.14rem 0 .25rem;overflow-wrap:anywhere}
+.pc{height:36px;border-radius:4px;background:#8c7258;border:1px solid #ac8b68;position:relative;display:grid;place-items:center}.pc::before{content:"";width:23px;height:15px;background:#1a2733;border:2px solid #c5d4d8;border-radius:3px;position:absolute;top:5px}.pc::after{content:"";width:13px;height:8px;border-radius:8px 8px 3px 3px;background:#9dacbb;border:1px solid #141821;position:absolute;bottom:2px}
+.state{color:#dce6ef;background:#354252}.state[data-status="em_andamento"]{color:#cbebff;background:#234b6b}.state[data-status="aguarda_aprovacao"]{color:#ffe2a8;background:#4c3c22}.state[data-status="concluido"]{color:#bbf7d5;background:#224d40}.state[data-status="bloqueado"]{color:#ffd1d8;background:#632f43}
+.side{min-width:0}.side p{font-size:.92rem;overflow-wrap:anywhere}.side .state{margin:.5rem 0}.side h3{margin:.85rem 0 .3rem}.side ul{padding-left:1.15rem;margin:.2rem 0 .8rem;overflow-wrap:anywhere}.side li{padding-bottom:.42rem;font-size:.88rem}.section-line{margin-top:.95rem;padding-top:.85rem;border-top:1px solid var(--strok)}#status-form{display:flex;align-items:start;gap:.45rem;flex-wrap:wrap}
+footer{color:var(--sub);font-size:.8rem;margin:1rem 0 0}.empty{grid-column:1/-1;padding:1rem}.skip{position:absolute;top:-100px}.skip:focus{top:.5rem;left:.5rem;background:var(--bg);padding:.35rem;z-index:1}
+@media(max-width:780px){.layout{grid-template-columns:1fr}}
+@media(max-width:500px){.rooms{grid-template-columns:1fr}.office,.side{padding:.75rem}.roomtitle{flex-wrap:wrap}h1{font-size:2.25rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#salas">Pular para as mesas</a>
+<header><div class="wrap"><div class="brand"><span class="mark" aria-hidden="true">IA</span><strong>OFICINA DO LUIS</strong></div><div><span class="tag" id="mode">Demonstração</span> <span class="source" id="source">Dados de exemplo · Offline</span></div></div></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="titulo"><p class="kicker">Painel de operação • Planta 2D</p><h1 id="titulo">Escritório IA</h1><p class="muted">Escolha uma mesa para ver a função, o estado e a fila do dia.</p><p class="notice" id="notice">Esta sala é uma demonstração. Nenhum agente está executando tarefas. O painel não consome tokens nem acessa a internet.</p></section>
+<div class="toolbar"><label for="filter">Mostrar</label><select id="filter"><option value="todos">Todos os estados</option><option value="fila">Na fila</option><option value="em_andamento">Em andamento</option><option value="aguarda_aprovacao">Aguarda aprovação</option><option value="concluido">Concluído</option><option value="bloqueado">Bloqueado</option><option value="inativo">Inativo</option></select>
+<label class="import"><input id="import" type="file" accept=".json,application/json">Importar JSON local</label><button type="button" id="reset">Voltar à amostra</button></div>
+<p id="feedback" class="status-line" role="status" aria-live="polite"></p>
+<div class="layout">
+<section class="office" aria-labelledby="salas"><div class="roomtitle"><div><h2 id="salas" tabindex="-1">Mesas do escritório</h2><p class="muted" id="reference"></p></div><span class="count" id="count"></span></div><div class="rooms" id="rooms"></div></section>
+<aside class="side" aria-labelledby="desk-title"><p class="kicker">Mesa selecionada</p><h2 id="desk-title">Nenhuma mesa</h2><div id="detail"></div><div id="edit" class="section-line" hidden>
+<label for="new-status">Anotar estado nesta sessão</label><form id="status-form"><select id="new-status" aria-label="Novo estado"></select><button type="submit">Anotar</button></form>
+<p class="muted">Não envia instrução ao agente nem salva no arquivo.</p></div></aside>
+</div>
+<footer>Sem monitoramento em tempo real, coleta de dados, publicação, chamadas do n8n ou acesso às suas contas.</footer>
+</main>
+<script>
+"use strict";
+const labels = new Map(Object.entries({
+ fila:"Na fila", em_andamento:"Em andamento", aguarda_aprovacao:"Aguarda aprovação",
+ concluido:"Concluído", bloqueado:"Bloqueado", inativo:"Inativo"
+}));
+const rooms = [
+ ["automacao","Sala de automação"],["estudio","Estúdio de conteúdo"],
+ ["pesquisa","Sala de pesquisa"],["qualidade","Revisão e entrega"]
+];
+const roster = [
+ ["nina","Nina","Orquestração n8n","automacao","em_andamento","Revisar a execução fictícia dos cinco agentes"],
+ ["caio","Caio","Propostas e relatórios","automacao","aguarda_aprovacao","Conferir o orçamento fictício da primeira instalação"],
+ ["lara","Lara","Roteiros e ganchos","estudio","em_andamento","Rascunhar a abertura de uma história de terror"],
+ ["ivo","Ivo","Imagens, vídeos e cortes","estudio","fila","Separar capa e corte de demonstração da A1 mini"],
+ ["bia","Bia","Temas e SEO","pesquisa","fila","Separar ideias originais para o canal Seca Fácil"],
+ ["teo","Téo","Produtos e afiliados","pesquisa","inativo","Comparar produtos de exemplo sem criar links"],
+ ["maya","Maya","Testes e qualidade","qualidade","concluido","Rodar a revisão local de um exemplo de CSV"],
+ ["rui","Rui","Publicação e entregas","qualidade","bloqueado","Aguardar revisão humana do conteúdo de exemplo"]
+];
+const sample = () => roster.map(([id,nome,funcao,sala,status,tarefa]) => ({id,nome,funcao,sala,status,fila:[tarefa]}));
+let data = sample(), selected = data[0].id, context = "sample", date = null;
+const el = id => document.getElementById(id);
+function node(tag, text, cls) {
+ const n = document.createElement(tag);
+ if (text !== undefined) n.textContent = text;
+ if (cls) n.className = cls;
+ return n;
+}
+function pill(status) {
+ const n = node("span", labels.get(status), "state"); n.dataset.status = status; return n;
+}
+function feedback(value) { el("feedback").textContent = value; }
+function showMode() {
+ el("mode").textContent = {sample:"Demonstração", imported:"Importado", manual:"Anotação manual"}[context];
+ el("source").textContent = {
+   sample:"Dados de exemplo · Offline", imported:"Arquivo local · Sem verificação externa",
+   manual:"Só nesta sessão · Sem verificação externa"
+ }[context];
+ el("notice").textContent = context === "sample"
+  ? "Esta sala é uma demonstração. Nenhum agente está executando tarefas. O painel não consome tokens nem acessa a internet."
+  : "Este painel mostra anotações ou um retrato importado, não execução em tempo real. Ele não consome tokens nem acessa a internet.";
+}
+function render(restore) {
+ showMode();
+ const filter = el("filter").value;
+ const shown = data.filter(x => filter === "todos" || x.status === filter);
+ if (!shown.some(x => x.id === selected)) selected = shown[0]?.id;
+ el("count").textContent = shown.length + " de " + data.length + " mesas";
+ el("reference").textContent = date ? "Data do arquivo: " + date.split("-").reverse().join("/") :
+  "Fila ilustrativa · Sem data operacional";
+ const grid = el("rooms"); grid.replaceChildren();
+ for (const [roomId, roomName] of rooms) {
+  const members = shown.filter(x => x.sala === roomId); if (!members.length) continue;
+  const group = node("section", undefined, "room"); group.dataset.room = roomId;
+  group.append(node("h3", roomName));
+  for (const agent of members) {
+   const button = node("button",undefined,"desk"); button.type = "button";
+   button.dataset.agent = agent.id; button.setAttribute("aria-pressed", String(agent.id === selected));
+   button.setAttribute("aria-controls", "detail");
+   const pc = node("span",undefined,"pc"); pc.setAttribute("aria-hidden", "true");
+   const copy = node("span");
+   copy.append(node("span",agent.nome,"name"),node("span",agent.funcao,"job"),pill(agent.status));
+   button.append(pc,copy);
+   button.onclick = () => { selected = agent.id; render(agent.id); };
+   group.append(button);
+  }
+  grid.append(group);
+ }
+ if (!shown.length) grid.append(node("p","Nenhuma mesa com esse estado.","empty"));
+ const active = shown.find(x => x.id === selected);
+ const detail = el("detail"); detail.replaceChildren();
+ el("edit").hidden = !active;
+ el("desk-title").textContent = active ? active.nome : "Nenhuma mesa";
+ if (active) {
+  detail.append(node("p",active.funcao,"muted"),pill(active.status),node("h3","Fila do dia"));
+  if (active.fila.length) {
+   const list = node("ul"); active.fila.forEach(task => list.append(node("li",task)));
+   detail.append(list);
+  } else detail.append(node("p","Nenhuma tarefa anotada.","muted"));
+  el("new-status").value = active.status;
+ }
+ if (restore) grid.querySelector('[data-agent="'+restore+'"]')?.focus();
+}
+function check(ok) { if (!ok) throw new Error("Formato de painel inválido."); }
+function plain(s,max) {
+ return typeof s === "string" && s.trim() === s && s.length > 0 && s.length <= max &&
+   !/[\u0000-\u001f\u007f-\u009f]/u.test(s);
+}
+function validate(x) {
+ check(x && typeof x === "object" && x.versao === 1 && typeof x.data === "string" &&
+       /^\d{4}-\d{2}-\d{2}$/.test(x.data) && Array.isArray(x.agentes) &&
+       x.agentes.length > 0 && x.agentes.length <= 24);
+ const parsed = new Date(x.data+"T00:00:00Z");
+ check(!Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0,10) === x.data);
+ const ids = new Set();
+ const agents = x.agentes.map(a => {
+  check(a && typeof a === "object" && typeof a.id === "string" &&
+        /^[a-z0-9-]{1,25}$/.test(a.id) && !ids.has(a.id) &&
+        plain(a.nome,35) && plain(a.funcao,65) && rooms.some(([r]) => r === a.sala) &&
+        labels.has(a.status) && Array.isArray(a.fila) && a.fila.length <= 8 &&
+        a.fila.every(t => plain(t,180)));
+  ids.add(a.id);
+  return {id:a.id,nome:a.nome,funcao:a.funcao,sala:a.sala,status:a.status,fila:[...a.fila]};
+ });
+ return {date:x.data,agents};
+}
+let viewVersion = 0;
+async function importFile(input) {
+ const version = ++viewVersion;
+ try {
+  if (input.size > 65536) throw new Error("Arquivo muito grande.");
+  const parsed = validate(JSON.parse(await input.text()));
+  if (version !== viewVersion) return;
+  data = parsed.agents; date = parsed.date; context = "imported"; selected = data[0].id;
+  el("filter").value = "todos"; render();
+  feedback("Arquivo local carregado: " + data.length + " mesas.");
+ } catch {
+  if (version === viewVersion) feedback("Arquivo não carregado. Use o modelo v1, até 64 KB, sem dados privados. O painel atual foi mantido.");
+ }
+}
+for (const [value, title] of labels) {
+ const option = node("option",title); option.value=value; el("new-status").append(option);
+}
+el("filter").onchange = () => { render(); feedback(el("count").textContent + "."); };
+el("reset").onclick = () => {
+ ++viewVersion; data = sample(); selected = data[0].id; context = "sample"; date = null;
+ el("filter").value = "todos"; render(); feedback("Dados de demonstração restaurados.");
+};
+el("import").onchange = e => {
+ const file = e.target.files[0]; e.target.value = ""; if (file) importFile(file);
+};
+el("status-form").onsubmit = e => {
+ e.preventDefault(); const target = data.find(a => a.id === selected);
+ const value = el("new-status").value; if (!target || !labels.has(value)) return;
+ const previous = target.id; ++viewVersion;
+ target.status = value; context = "manual";
+ const changedView = el("filter").value !== "todos" && el("filter").value !== value;
+ render(); if (changedView) el("filter").focus();
+ feedback("Estado anotado para " + data.find(a => a.id === previous).nome + ". Nenhuma ação externa foi executada.");
+};
+render();
+</script>
+</body></html>
